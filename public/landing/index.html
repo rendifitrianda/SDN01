@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>SDN 01 Sekolah Hebat</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #f59e0b;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --dark-color: #1f2937;
+            --light-color: #f8fafc;
+            --gradient-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Sub Header */
+        .sub-header {
+            background: var(--gradient-bg);
+            color: white;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .sub-header .social-icons a {
+            color: white;
+            margin: 0 8px;
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .sub-header .social-icons a:hover {
+            transform: translateY(-2px);
+            color: var(--secondary-color);
+        }
+
+        /* Header */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            padding: 1rem 0;
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            color: var(--dark-color) !important;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+            left: 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(37, 99, 235, 0.8), rgba(99, 102, 241, 0.8)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23e5e7eb" width="1200" height="600"/><rect fill="%236366f1" x="200" y="100" width="300" height="200" rx="10"/><rect fill="%23f59e0b" x="600" y="150" width="400" height="150" rx="10"/><rect fill="%2310b981" x="100" y="350" width="200" height="100" rx="10"/><rect fill="%23ef4444" x="800" y="300" width="250" height="180" rx="10"/></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-primary-custom {
+            background: var(--secondary-color);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary-custom:hover {
+            background: #d97706;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: #6b7280;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Facilities */
+        .facility-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .facility-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .facility-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .facility-icon::before {
+            content: "📚";
+        }
+
+        .facility-card:nth-child(1) .facility-icon::before {
+            content: "🔬";
+        }
+
+        .facility-card:nth-child(2) .facility-icon::before {
+            content: "📚";
+        }
+
+        .facility-card:nth-child(3) .facility-icon::before {
+            content: "🎨";
+        }
+
+        .facility-card h4 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        /* Ekstrakurikuler */
+        #ekskul {
+            background: var(--light-color);
+        }
+
+        .ekskul-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .ekskul-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .ekskul-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .ekskul-card:nth-child(1) .ekskul-icon::before {
+            content: "🎵";
+        }
+
+        .ekskul-card:nth-child(2) .ekskul-icon::before {
+            content: "⛺";
+        }
+
+        .ekskul-card:nth-child(3) .ekskul-icon::before {
+            content: "⚽";
+        }
+
+        /* Teacher Cards */
+        .teacher-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .teacher-img {
+            width: 100%;
+            height: 250px;
+            background: var(--gradient-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .teacher-img::before {
+            content: "👨‍🏫";
+        }
+
+        .teacher-card:nth-child(even) .teacher-img::before {
+            content: "👩‍🏫";
+        }
+
+        .teacher-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .teacher-info h5 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .teacher-info p {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        /* Activities */
+        #kegiatan {
+            background: var(--light-color);
+        }
+
+        .activity-list {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .activity-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .activity-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .activity-list li:last-child {
+            border-bottom: none;
+        }
+
+        .activity-list li::before {
+            content: "✓";
+            color: var(--success-color);
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .activity-list li:nth-child(1)::before { content: "🏴"; }
+        .activity-list li:nth-child(2)::before { content: "🎭"; }
+        .activity-list li:nth-child(3)::before { content: "🏆"; }
+        .activity-list li:nth-child(4)::before { content: "⛺"; }
+        .activity-list li:nth-child(5)::before { content: "🎓"; }
+
+        .activity-image {
+            background: var(--gradient-bg);
+            border-radius: 15px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+        }
+
+        .activity-image::before {
+            content: "🏫";
+        }
+
+        /* Contact */
+        .contact-form {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-control {
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .contact-info {
+            background: var(--gradient-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            color: white;
+        }
+
+        .contact-info ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .contact-info li::before {
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            width: 25px;
+        }
+
+        .contact-info li:nth-child(1)::before { content: "📞"; }
+        .contact-info li:nth-child(2)::before { content: "✉️"; }
+        .contact-info li:nth-child(3)::before { content: "📍"; }
+        .contact-info li:nth-child(4)::before { content: "🌐"; }
+        .contact-info li:nth-child(5)::before { content: "🕒"; }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .facility-card,
+            .ekskul-card,
+            .teacher-card {
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        /* Loading Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sub Header -->
+    <div class="sub-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <p class="mb-0">Selamat datang di <strong>SDN 01 Sekolah Hebat</strong></p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="YouTube">📺</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">SDN 01 Sekolah Hebat</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span>☰</span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#profil">Profil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ekskul">Ekstrakurikuler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#guru">Guru & Staff</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#kegiatan">Kegiatan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Kontak</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+                <h6 class="mb-3">Selamat Datang di</h6>
+                <h1>SDN 01 Sekolah Hebat</h1>
+                <p>Mendidik generasi masa depan dengan cinta, ilmu, dan karakter yang kuat untuk menghadapi tantangan zaman.</p>
+                <a href="#contact" class="btn btn-primary-custom btn-lg">Daftar Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profil Sekolah -->
+    <section id="profil" class="section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Fasilitas Sekolah</h2>
+                <p>Fasilitas lengkap dan modern untuk mendukung proses pembelajaran yang optimal</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="facility-card">
+                        <div class="facility-icon"></div>
+                        <h4>Laboratorium</h4>
+                        <p>Fasilitas laboratorium lengkap untuk belajar IPA, komputer, dan sains dengan peralatan modern.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="facility-card">
+                        <div class="facility-icon"></div>
+                        <h4>Perpustakaan</h4>
+                        <p>Ruang baca yang nyaman dengan ribuan koleksi buku dan fasilitas digital untuk siswa.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="facility-card">
+                        <div class="facility-icon"></div>
+                        <h4>Olahraga & Seni</h4>
+                        <p>Fasilitas olahraga dan seni yang lengkap untuk mengembangkan bakat dan minat siswa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ekstrakurikuler -->
+    <section id="ekskul" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ekstrakurikuler</h2>
+                <p>Berbagai kegiatan ekstrakurikuler untuk mengembangkan potensi dan bakat siswa</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="ekskul-card">
+                        <div class="ekskul-icon"></div>
+                        <h4>Paduan Suara</h4>
+                        <p>Kembangkan kemampuan bernyanyi, musikalitas, dan kerjasama tim melalui paduan suara sekolah.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="ekskul-card">
+                        <div class="ekskul-icon"></div>
+                        <h4>Pramuka</h4>
+                        <p>Belajar kepemimpinan, disiplin, kemandirian, dan cinta alam melalui kegiatan pramuka.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="ekskul-card">
+                        <div class="ekskul-icon"></div>
+                        <h4>Olahraga</h4>
+                        <p>Basket, futsal, voli, badminton, dan berbagai kegiatan olahraga untuk kesehatan jasmani.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guru & Staff -->
+    <section id="guru" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Guru & Staff</h2>
+                <p>Tim pendidik profesional dan berpengalaman yang siap membimbing siswa</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="teacher-card">
+                        <div class="teacher-img"></div>
+                        <div class="teacher-info">
+                            <h5>Budi Santoso, S.Pd</h5>
+                            <p>Guru Matematika</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="teacher-card">
+                        <div class="teacher-img"></div>
+                        <div class="teacher-info">
+                            <h5>Siti Aminah, S.Pd</h5>
+                            <p>Guru Bahasa Indonesia</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="teacher-card">
+                        <div class="teacher-img"></div>
+                        <div class="teacher-info">
+                            <h5>Andi Pratama, S.Pd</h5>
+                            <p>Guru IPA</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="teacher-card">
+                        <div class="teacher-img"></div>
+                        <div class="teacher-info">
+                            <h5>Lina Marlina, S.Pd</h5>
+                            <p>Guru Seni & Budaya</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kegiatan -->
+    <section id="kegiatan" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kegiatan Sekolah</h2>
+                <p>Berbagai kegiatan rutin dan tahunan yang mendukung pengembangan karakter siswa</p>
+            </div>
+            
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="activity-list">
+                        <ul>
+                            <li>Upacara Bendera Setiap Senin</li>
+                            <li>Pentas Seni Tahunan</li>
+                            <li>Olimpiade Sains dan Matematika</li>
+                            <li>Ekstrakurikuler Pramuka dan Olahraga</li>
+                            <li>Perayaan Hari Pendidikan Nasional</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="activity-image"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hubungi Kami</h2>
+                <p>Jangan ragu untuk menghubungi kami untuk informasi lebih lanjut</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="contact-form">
+                        <h4 class="mb-4">Kirim Pesan</h4>
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <input type="text" class="form-control" placeholder="Nama Lengkap" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <input type="email" class="form-control" placeholder="Email" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <input type="tel" class="form-control" placeholder="Nomor Telepon">
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" rows="5" placeholder="Pesan Anda" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary-custom">Kirim Pesan</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="contact-info">
+                        <h4 class="mb-4">Informasi Kontak</h4>
+                        <ul>
+                            <li>021-12345678</li>
+                            <li>info@sdn01.sch.id</li>
+                            <li>Jl. Merdeka No.1, Jakarta Pusat, DKI Jakarta</li>
+                            <li>www.sdn01.sch.id</li>
+                            <li>Senin - Jumat: 07:00 - 15:00</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-left">
+                    <div class="contact-info">
+                        <h4 class="mb-4">Informasi Kontak</h4>
+                        <ul>
+                            <li>
+                                <i class="fas fa-phone"></i>
+                                <span>021-12345678</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-envelope"></i>
+                                <span>info@sdn01.sch.id</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Jl. Merdeka No.1, Jakarta Pusat, DKI Jakarta</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-globe"></i>
+                                <span>www.sdn01.sch.id</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-clock"></i>
+                                <span>Senin - Jumat: 07:00 - 15:00</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <p class="mb-0">&copy; 2025 SDN 01 Sekolah Hebat. Semua Hak Dilindungi.</p>
+                    <p class="mt-2">
+                        <small>Dibuat dengan <i class="fas fa-heart text-danger"></i> untuk pendidikan Indonesia yang lebih baik</small>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    
+    <script>
+        // Initialize AOS Animation
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Active
